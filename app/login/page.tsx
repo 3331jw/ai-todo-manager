@@ -126,8 +126,6 @@ const LoginPage = () => {
           </h1>
           <p className="text-lg text-primary-foreground/80 leading-relaxed">
             자연어로 할 일을 입력하면 AI가 자동으로 구조화합니다.
-            <br />
-            일일·주간 분석으로 생산성을 높여보세요.
           </p>
 
           {/* 핵심 기능 리스트 */}
@@ -141,25 +139,6 @@ const LoginPage = () => {
               icon={<CheckCircle2Icon className="size-5" />}
               title="스마트 할 일 관리"
               description="우선순위, 카테고리, 마감일 기반 관리"
-            />
-            <FeatureItem
-              icon={
-                <svg
-                  className="size-5"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
-                  />
-                </svg>
-              }
-              title="생산성 분석"
-              description="일일·주간 요약과 완료율 통계"
             />
           </div>
         </div>
