@@ -1,0 +1,60 @@
+---
+description: React UX 패턴 - 로딩/오류/빈 상태 처리
+globs: **/*.tsx
+alwaysApply: false
+---
+
+# React UX 패턴
+
+## 필수 UI 상태
+
+모든 비동기 작업은 **로딩/오류/빈 상태**를 제공해야 함:
+
+```typescript
+// ❌ BAD - 상태 처리 없음
+export const TodoList: React.FC = () => {
+  const { todos } = useTodos()
+  return <div>{todos.map(todo => <TodoItem key={todo.id} todo={todo} />)}</div>
+}
+
+// ✅ GOOD - 모든 상태 처리
+export const TodoList: React.FC = () => {
+  const { todos, isLoading, error } = useTodos()
+  
+  if (isLoading) {
+    return <LoadingSpinner message="할 일을 불러오는 중..." />
+  }
+  
+  if (error) {
+    return <ErrorMessage message="할 일을 불러올 수 없습니다" />
+  }
+  
+  if (todos.length === 0) {
+    return <EmptyState message="아직 할 일이 없습니다" />
+  }
+  
+  return (
+    <div>
+      {todos.map(todo => <TodoItem key={todo.id} todo={todo} />)}
+    </div>
+  )
+}
+```
+
+## 상호작용 지연 최소화
+
+버튼 클릭, 폼 제출 등에 즉각적인 피드백:
+
+```typescript
+const handleSubmit = async () => {
+  setIsSubmitting(true)
+  try {
+    await createTodo(data)
+    toast.success('할 일이 추가되었습니다')
+  } catch (error) {
+    toast.error('추가에 실패했습니다')
+  } finally {
+    setIsSubmitting(false)
+  }
+}
+```

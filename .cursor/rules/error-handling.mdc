@@ -1,0 +1,79 @@
+---
+description: 오류 처리 규칙 - 사용자 친화적 메시지
+globs: **/*.{ts,tsx}
+alwaysApply: false
+---
+
+# 오류 처리
+
+## 기본 원칙
+
+1. **모든 오류를 포착**하고 적절히 처리
+2. **사용자에게는 한글로 친절한 메시지** 제공
+3. **개발 환경에서는 상세 로그** 출력
+
+## 클라이언트 오류 처리
+
+```typescript
+// ❌ BAD - 오류 무시
+try {
+  await createTodo(data)
+} catch (e) {
+  // 아무것도 하지 않음
+}
+
+// ❌ BAD - 기술적인 메시지
+try {
+  await createTodo(data)
+} catch (error) {
+  alert('Error: Failed to create todo')
+}
+
+// ✅ GOOD - 사용자 친화적 메시지 + 개발 로그
+try {
+  await createTodo(data)
+  toast.success('할 일이 추가되었습니다')
+} catch (error) {
+  console.error('[할 일 생성 실패]', error)
+  toast.error('할 일을 추가할 수 없습니다. 다시 시도해 주세요.')
+}
+```
+
+## 서버 액션 오류 처리
+
+```typescript
+'use server'
+
+export const createTodoAction = async (data: TodoInput) => {
+  try {
+    const todo = await db.todos.create(data)
+    return { success: true, data: todo }
+  } catch (error) {
+    console.error('[서버] 할 일 생성 실패:', error)
+    return { 
+      success: false, 
+      error: '할 일 생성에 실패했습니다. 잠시 후 다시 시도해 주세요.' 
+    }
+  }
+}
+```
+
+## 에러 바운더리
+
+컴포넌트 오류는 Error Boundary로 포착:
+
+```typescript
+// app/error.tsx
+'use client'
+
+export default function Error({ error, reset }: ErrorProps) {
+  console.error('[에러 바운더리]', error)
+  
+  return (
+    <div>
+      <h2>문제가 발생했습니다</h2>
+      <button onClick={reset}>다시 시도</button>
+    </div>
+  )
+}
+```
